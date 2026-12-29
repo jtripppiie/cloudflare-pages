@@ -7,67 +7,82 @@
   <style>
     * { box-sizing: border-box; }
     body {
-      display: flex; align-items: center; justify-content: center;
-      min-height: 100vh; margin: 0; padding: 24px;
-      color: #333;
-      font-family: Arial, Helvetica, sans-serif; line-height: 1.6;
+      margin: 0;
+      color: #253442;
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
     }
-    .verification-card {
-      width: 100%; max-width: 1000px; padding: 40px;
+    .page {
+      width: min(100% - 64px, 1000px);
+      margin: 0 auto;
     }
-    .logo { display: block; width: 320px; max-width: 100%; height: auto; margin-bottom: 32px; }
-    h1 { margin: 0 0 16px; color: #003366; font-size: 28px; line-height: 1.25; }
-    p { margin: 0 0 16px; }
-    .challenge { margin: 28px 0; }
-    .processing { display: flex; align-items: center; gap: 12px; }
+    header { padding: 42px 0 34px; border-bottom: 1px solid #e1e7eb; }
+    .logo { display: block; width: 320px; max-width: 100%; height: auto; }
+    main { max-width: 780px; padding: 64px 0 70px; }
+    .eyebrow {
+      margin: 0 0 14px; color: #516c80; font-size: 12px;
+      font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    }
+    h1 { margin: 0 0 20px; color: #003366; font-size: clamp(28px, 4vw, 40px); line-height: 1.2; letter-spacing: -.02em; }
+    p { margin: 0 0 18px; }
+    .intro { max-width: 680px; font-size: 18px; }
+    .processing { display: flex; align-items: center; gap: 14px; margin: 28px 0 0; color: #263f54; font-weight: 600; }
     .spinner {
-      flex: 0 0 20px; width: 20px; height: 20px;
+      flex: 0 0 22px; width: 22px; height: 22px;
       border: 3px solid #d8e5f0; border-top-color: #003366;
-      border-radius: 50%; animation: spin 0.8s linear infinite;
+      border-radius: 50%; animation: spin .8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) {
-      .spinner { animation: none; }
-    }
-    .help {
-      margin-top: 28px; overflow-wrap: anywhere;
-    }
-    .help p { margin: 0 0 12px; }
-    .help p:last-child { margin-bottom: 0; }
-    .help a { color: #003366; }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+    .challenge { margin: 22px 0 32px; }
+    .help { padding-top: 26px; border-top: 1px solid #e1e7eb; color: #52616a; font-size: 14px; overflow-wrap: anywhere; }
+    .help p { margin-bottom: 12px; }
+    .help a { color: #00578a; text-underline-offset: 3px; }
+    .help a:hover { color: #003366; }
     details { margin-top: 8px; }
-    summary { cursor: pointer; }
-    .thanks { margin-top: 24px; margin-bottom: 0; color: #52616a; font-size: 14px; }
-    @media (max-width: 480px) {
-      .verification-card { padding: 28px 24px; }
-      h1 { font-size: 24px; }
+    summary { cursor: pointer; color: #00578a; }
+    details p { margin-top: 8px; }
+    .thanks { margin-top: 30px; color: #52616a; font-size: 14px; }
+    @media (max-width: 600px) {
+      .page { width: calc(100% - 40px); }
+      header { padding: 28px 0; }
+      main { padding: 42px 0 48px; }
+      .intro { font-size: 16px; }
     }
   </style>
 </head>
 <body>
-  <main class="verification-card">
-    <img class="logo" src="https://www.piie.com/themes/piie/images/logo.svg"
-      alt="Peterson Institute for International Economics">
-    <h1>🤖 Verifying your browser</h1>
-    <p>Due to excessive automated traffic, we have added a brief security
-      check to help protect the PIIE website.</p>
-    <p class="processing"><span class="spinner" aria-hidden="true"></span>
-      <span>Please wait while we automatically verify your browser. This should
-      only take a few seconds.</span></p>
-    <div class="challenge">
-      ::CF_WIDGET_BOX::
-    </div>
-    <aside class="help">
-      <p>If you are having trouble accessing the site, please
-        <a href="mailto:webmaster@piie.com">contact PIIE</a>
-        with the page URL and Ray ID below.</p>
-      <p>Cloudflare Ray ID: ::RAY_ID::</p>
-      <details>
-        <summary>Show my IP address</summary>
-        <p>::CLIENT_IP::</p>
-      </details>
-    </aside>
-    <p class="thanks">Thank you for your patience.</p>
-  </main>
+  <div class="page">
+    <header>
+      <img class="logo" src="https://www.piie.com/themes/piie/images/logo.svg"
+        alt="Peterson Institute for International Economics">
+    </header>
+    <main>
+      <p class="eyebrow">PIIE website security</p>
+      <h1>🤖 Verifying your browser</h1>
+      <p class="intro">Due to excessive automated traffic, we have added a brief security
+        check to help protect the PIIE website.</p>
+      <p class="processing">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Please wait while we automatically verify your browser. This should
+          only take a few seconds.</span>
+      </p>
+      <div class="challenge">
+        ::CF_WIDGET_BOX::
+      </div>
+      <aside class="help">
+        <p>If you are having trouble accessing the site, please
+          <a href="mailto:webmaster@piie.com">contact PIIE</a>
+          with the page URL and Ray ID below.</p>
+        <p>Cloudflare Ray ID: ::RAY_ID::</p>
+        <details>
+          <summary>Show my IP address</summary>
+          <p>::CLIENT_IP::</p>
+        </details>
+      </aside>
+      <p class="thanks">Thank you for your patience.</p>
+    </main>
+  </div>
 </body>
 </html>
