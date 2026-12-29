@@ -17,9 +17,9 @@
       width: min(100% - 64px, 1000px);
       margin: 0 auto;
     }
-    header { padding: 42px 0 34px; border-bottom: 1px solid #e1e7eb; }
+    header { padding: 22px 0; border-bottom: 1px solid #e1e7eb; }
     .logo { display: block; width: 320px; max-width: 100%; height: auto; }
-    main { max-width: 780px; padding: 64px 0 70px; }
+    main { max-width: 780px; padding: 26px 0 36px; }
     .eyebrow {
       margin: 0 0 14px; color: #516c80; font-size: 12px;
       font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
@@ -35,8 +35,8 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
-    .challenge { margin: 22px 0 32px; }
-    .help { padding-top: 26px; border-top: 1px solid #e1e7eb; color: #52616a; font-size: 14px; overflow-wrap: anywhere; }
+    .challenge { margin: 16px 0 22px; }
+    .help { padding-top: 16px; border-top: 1px solid #e1e7eb; color: #52616a; font-size: 14px; overflow-wrap: anywhere; }
     .help p { margin-bottom: 12px; }
     .help a { color: #00578a; text-underline-offset: 3px; }
     .help a:hover { color: #003366; }
@@ -46,8 +46,8 @@
     .thanks { margin-top: 30px; color: #52616a; font-size: 14px; }
     @media (max-width: 600px) {
       .page { width: calc(100% - 40px); }
-      header { padding: 28px 0; }
-      main { padding: 42px 0 48px; }
+      header { padding: 18px 0; }
+      main { padding: 22px 0 32px; }
       .intro { font-size: 16px; }
     }
   </style>
@@ -59,29 +59,15 @@
         alt="Peterson Institute for International Economics">
     </header>
     <main>
-      <p class="eyebrow">PIIE website security</p>
       <h1>🤖 Verifying your browser</h1>
-      <p class="intro">Due to excessive automated traffic, we have added a brief security
-        check to help protect the PIIE website.</p>
-      <p class="processing">
-        <span class="spinner" aria-hidden="true"></span>
-        <span>Please wait while we automatically verify your browser. This should
-          only take a few seconds.</span>
-      </p>
+      <p>Due to increased bot traffic, please wait while we verify your browser.</p>
       <div class="challenge">
         ::CF_WIDGET_BOX::
       </div>
       <aside class="help">
-        <p>If you are having trouble accessing the site, please
-          <a href="mailto:webmaster@piie.com">contact PIIE</a>
-          with the page URL and Ray ID below.</p>
-        <p>Cloudflare Ray ID: ::RAY_ID::</p>
-        <details>
-          <summary>Show my IP address</summary>
-          <p>::CLIENT_IP::</p>
-        </details>
+        <p>Having trouble? <a href="mailto:webmaster@piie.com">Contact PIIE</a>
+          with the page URL and Ray ID shown above.</p>
       </aside>
-      <p class="thanks">Thank you for your patience.</p>
     </main>
   </div>
 </body>
