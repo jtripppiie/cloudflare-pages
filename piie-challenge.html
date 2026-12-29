@@ -19,6 +19,16 @@
     h1 { margin: 0 0 16px; color: #003366; font-size: 28px; line-height: 1.25; }
     p { margin: 0 0 16px; }
     .challenge { margin: 28px 0; }
+    .processing { display: flex; align-items: center; gap: 12px; }
+    .spinner {
+      flex: 0 0 20px; width: 20px; height: 20px;
+      border: 3px solid #d8e5f0; border-top-color: #003366;
+      border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; }
+    }
     .help {
       margin-top: 28px; overflow-wrap: anywhere;
     }
@@ -41,8 +51,9 @@
     <h1>🤖 Verifying your browser</h1>
     <p>Due to excessive automated traffic, we have added a brief security
       check to help protect the PIIE website.</p>
-    <p>Please wait while we automatically verify your browser. This should
-      only take a few seconds.</p>
+    <p class="processing"><span class="spinner" aria-hidden="true"></span>
+      <span>Please wait while we automatically verify your browser. This should
+      only take a few seconds.</span></p>
     <div class="challenge">
       ::CF_WIDGET_BOX::
     </div>
